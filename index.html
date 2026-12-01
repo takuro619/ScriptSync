@@ -209,15 +209,9 @@
 				</div>
 				
 				<!-- コントロールボタン群 -->
-				<div class="flex items-center justify-between gap-2">
-					<!-- 左側：現在再生中のテキストプレビュー -->
-					<div class="hidden md:flex items-center gap-2 max-w-xs lg:max-w-md truncate">
-						<span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse shrink-0" id="playingIndicator" style="display: none;"></span>
-						<p id="nowPlayingText" class="text-xs text-slate-500 dark:text-slate-400 truncate">音声ファイルを選択してください</p>
-					</div>
-					
+				<div class="relative flex items-center justify-center min-h-[44px]">
 					<!-- 中央：再生コントロール -->
-					<div class="flex items-center gap-2 sm:gap-4 mx-auto md:mx-0">
+					<div class="flex items-center gap-2 sm:gap-4">
 						<button id="skipBackBtn" title="5秒戻る (←キー)" class="p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-full transition-colors">
 							<i data-lucide="rotate-ccw" class="w-5 h-5"></i>
 						</button>
@@ -236,7 +230,7 @@
 					</div>
 					
 					<!-- 右側：再生速度 -->
-					<div class="flex items-center gap-2 sm:gap-3">
+					<div class="absolute right-0 flex items-center gap-2 sm:gap-3">
 						<select id="playbackRateSelect" title="再生速度" class="text-xs font-medium bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg px-2 py-1.5 border-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
 							<option value="0.75">0.75x</option>
 							<option value="1" selected>1.0x</option>
@@ -304,8 +298,6 @@
 			const skipForwardBtn = document.getElementById('skipForwardBtn');
 			const prevLineBtn = document.getElementById('prevLineBtn');
 			const nextLineBtn = document.getElementById('nextLineBtn');
-			const nowPlayingText = document.getElementById('nowPlayingText');
-			const playingIndicator = document.getElementById('playingIndicator');
 			
 			// ガイドバナーを閉じる
 			closeGuideBtn.addEventListener('click', () => {
@@ -563,7 +555,6 @@
 				renderScript();
 				
 				if (index >= 0 && state.lines[index]) {
-					nowPlayingText.textContent = state.lines[index].text;
 					if (shouldScroll && autoScrollCheck.checked) {
 						const rowEl = document.getElementById(`script-row-${index}`);
 						if (rowEl) {
@@ -633,7 +624,6 @@
 				
 				audioPlayer.src = state.audioUrl;
 				audioFileNameDisplay.textContent = `選択中: ${file.name}`;
-				nowPlayingText.textContent = file.name;
 				showToast(`音声「${file.name}」を読み込みました`, 'success');
 			}
 			
@@ -738,7 +728,6 @@
 									
 									audioPlayer.src = state.audioUrl;
 									audioFileNameDisplay.textContent = `復元済み: ${state.audioFileName}`;
-									nowPlayingText.textContent = state.audioFileName;
 									showToast('音声ファイルとスクリプトをまとめて復元しました！すぐに再生できます。', 'success');
 								} else {
 									showToast('スクリプトデータを読み込みました。音声ファイルも選択してください。', 'success');
@@ -884,13 +873,11 @@
 			
 			audioPlayer.addEventListener('play', () => {
 					playPauseBtn.innerHTML = '<i data-lucide="pause" class="w-5 h-5"></i>';
-					playingIndicator.style.display = 'inline-block';
 					lucide.createIcons();
 			});
 			
 			audioPlayer.addEventListener('pause', () => {
 					playPauseBtn.innerHTML = '<i data-lucide="play" class="w-5 h-5 ml-0.5"></i>';
-					playingIndicator.style.display = 'none';
 					lucide.createIcons();
 			});
 			
